@@ -37,6 +37,10 @@ But an error is thrown.
 
 **Your Answer:**
 
+- The error that is thrown is a **Type Error** that cannot read the properties of `.style` as it reads as `null`.
+- This error occurs due to the script of `index.js` being ran *before* the button with the `#my-button` id is loaded on the page.
+- This can be fixed by placing the `script` tag for the `index.js` file at the end of the `body` tag, rather than in the `head` tag. That way the JavaScript file will run *after* the body content has loaded. 
+
 ## Question 2: event.target vs event.currentTarget
 
 Consider this HTML:
@@ -60,6 +64,10 @@ div.addEventListener('click', (event) => {
 When a user clicks the button, both `event.target` and `event.currentTarget` are logged. Explain what each property represents in this scenario and why they might be different.
 
 **Your Answer:**
+
+- The `event.target` here represents **the element that triggered the event**. In this case, clicking the button in the `button-container` caused the event.
+- The `event.currentTarget` represents the element that **`addEventListener` is attached to**. Here, the event listener is **not** attached to the button itself, but rather the container it is in.
+- Since the event listener is attached to the container, this gives the different result for `event.target` and `event.currentTarget`.
 
 ## Question 3: Creating Elements Dynamically
 
@@ -96,6 +104,12 @@ However, when the page loads and the code is executed, the user isn't able to se
 
 **Your Answer:**
 
+- The issue with the code is that even though the `productCard` div is being appended to the page's body, the product name, image and price are **never appended to the card** itself.
+- To fix this, we can simply append the features of the card **before** the card is appended to the body as shown below:
+
+```js
+productCard.append(productImage, productName, productPrice);
+```
 
 ## Question 4: Event Delegation and event.target.closest()
 
@@ -136,6 +150,9 @@ todoList.addEventListener('click', (event) => {
 
 **Your Answer:**
 
+1. The name for this approach of event handling is **Event Delegation** as the parent element manages the listener, then we use  `event.target` to tell us which child element was clicked.  
+2. What `event.target.closest('li')` does here is find the nearest `li` element to whichever element was clicked. For example, if the description was clicked, that item in the to-do list would still be marked as complete as it will find the `.is-complete` class through the `li` that is closest to the description. 
+
 ## Question 5: NodeList
 
 Do some independent learning and reading about the `querySelectorAll()` method. Then, answer these questions:
@@ -144,3 +161,6 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 2. What is the difference between a `NodeList` and an array? Why is it important to know this difference?
 
 **Your Answer:**
+
+1. The difference between `querySelectorAll()` and `querySelector()` is that `querySelectorAll()` will return *all* elements that match the query in a static NodeList, while `querySelector()` will only return the first element that matches the query. You would use `querySelectorAll()` for when you want all elements that belong to a certain class, or all of a certain type of element like a `p` or `li`. 
+2. The difference between a `NodeList`and an array is that a `NodeList` is a collection of nodes that have been extracted from a document, while an array is an object that can hold a collection of different data types. It is important to know the difference because while both are a collection of data, a `NodeList` is only used for elements, while an array can be used for objects, numbers, etc. and can utilize methods like `.pop()` and `.push()`. 
