@@ -32,3 +32,35 @@ const playlists = [
 ];
 
 // Add your code here...
+
+const playlistUL = document.querySelector("#playlists-grid")
+
+playlists.forEach(playlist => {
+  // create
+  const playlistLi = document.createElement("li")
+  const playlistTitleP = document.createElement("p")
+  const playlistImg = document.createElement("img")
+
+  // modify
+  playlistLi.classList.add("playlist-card")
+  playlistTitleP.textContent = `${playlist.title}`
+  playlistImg.src = playlist.image
+  playlistImg.alt = playlist.description
+
+  // append
+  playlistLi.append(playlistImg, playlistTitleP)
+  playlistUL.append(playlistLi)
+})
+
+// event listener 
+
+const nowPlayingSpan = document.querySelector("#now-playing-title")
+playlistUL.addEventListener("click", (event) => {
+  const currentSel = document.querySelector(".playlist-card.selected")
+  if (currentSel) {
+    currentSel.classList.remove("selected")
+  }
+  const clickedLi = event.target.closest('li');
+  clickedLi.classList.add("selected")
+  nowPlayingSpan.textContent = `${event.target.textContent}`
+})
